@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazing Cheetahs!</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐆</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fffaf0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #f4a460;
+            padding: 10px 20px;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f4a460 0%, #daa520 50%, #cd853f 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🐆";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #fff8dc;
+            margin-bottom: 30px;
+        }
+
+        .hero .cheetah-emoji {
+            font-size: 120px;
+            animation: run 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes run {
+            0% { transform: translateX(-10px); }
+            100% { transform: translateX(10px); }
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: #cd853f;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        section h2 .emoji {
+            font-size: 2.5rem;
+        }
+
+        section p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Did You Know Boxes */
+        .did-you-know {
+            background: linear-gradient(135deg, #fff8dc, #ffefd5);
+            border-left: 6px solid #f4a460;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .did-you-know h3 {
+            color: #d2691e;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .did-you-know p {
+            text-align: left;
+            margin-bottom: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Fun Fact Cards */
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .fact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .fact-card .big-emoji {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .fact-card h3 {
+            color: #cd853f;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .fact-card p {
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Speed Section Special */
+        .speed-number {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff6347;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            display: block;
+            margin: 20px 0;
+        }
+
+        .speed-unit {
+            font-size: 2rem;
+            color: #666;
+        }
+
+        /* Comparison Section */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .animal-card .animal-emoji {
+            font-size: 70px;
+            margin-bottom: 10px;
+        }
+
+        .animal-card h3 {
+            color: #8b4513;
+            margin-bottom: 10px;
+        }
+
+        .animal-card ul {
+            list-style: none;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        .animal-card li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .animal-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* Conservation Section */
+        .conservation {
+            background: linear-gradient(135deg, #98fb98, #90ee90);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .conservation h2 {
+            color: #228b22;
+        }
+
+        .help-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-list li {
+            font-size: 1.2rem;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .help-list .check {
+            font-size: 1.5rem;
+        }
+
+        /* Habitat Section */
+        .habitat-visual {
+            background: linear-gradient(to bottom, #87ceeb 0%, #87ceeb 40%, #f4a460 40%, #deb887 100%);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            min-height: 200px;
+        }
+
+        .habitat-visual .sun {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 50px;
+        }
+
+        .habitat-visual .tree {
+            font-size: 60px;
+            position: absolute;
+            bottom: 20px;
+        }
+
+        .habitat-visual .tree:nth-child(2) { left: 20px; }
+        .habitat-visual .tree:nth-child(3) { left: 100px; font-size: 40px; }
+        .habitat-visual .tree:nth-child(4) { right: 20px; }
+        .habitat-visual .tree:nth-child(5) { right: 80px; font-size: 50px; }
+
+        .habitat-visual .cheetah-scene {
+            font-size: 80px;
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Footer */
+        footer {
+            background: #8b4513;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.2rem;
+        }
+
+        footer .hearts {
+            font-size: 2rem;
+            margin-top: 10px;
+        }
+
+        /* Cheetah Photos */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .photo-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.03);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-card .caption {
+            background: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: #8b4513;
+            font-weight: 500;
+        }
+
+        .hero-photo {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 20px 0;
+        }
+
+        .inline-photo {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            margin: 20px auto;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section {
+                padding: 40px 15px;
+            }
+
+            .fact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .conservation {
+                padding: 25px;
+                margin: 20px 0;
+            }
+
+            .help-list li {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 70px 15px 30px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-photo {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+
+            section h2 {
+                font-size: 1.6rem;
+                flex-wrap: wrap;
+            }
+
+            section p {
+                font-size: 1.1rem;
+            }
+
+            .speed-number {
+                font-size: 3rem;
+            }
+
+            .speed-unit {
+                font-size: 1.5rem;
+            }
+
+            nav {
+                padding: 8px 10px;
+            }
+
+            nav ul {
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                padding: 4px 8px;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .animal-card {
+                padding: 15px;
+            }
+
+            .animal-card .animal-emoji {
+                font-size: 50px;
+            }
+
+            .did-you-know {
+                padding: 18px;
+                margin: 20px 0;
+            }
+
+            .did-you-know h3 {
+                font-size: 1.2rem;
+            }
+
+            .did-you-know p {
+                font-size: 1rem;
+            }
+
+            .fact-card {
+                padding: 20px;
+            }
+
+            .fact-card .big-emoji {
+                font-size: 45px;
+            }
+
+            .habitat-visual {
+                min-height: 150px;
+                padding: 30px 15px;
+            }
+
+            .habitat-visual .cheetah-scene {
+                font-size: 50px;
+            }
+
+            .habitat-visual .tree {
+                font-size: 40px;
+            }
+
+            .habitat-visual .sun {
+                font-size: 35px;
+            }
+
+            .inline-photo {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+
+            footer {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            footer .hearts {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 380px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            nav a {
+                font-size: 0.7rem;
+                padding: 3px 6px;
+            }
+
+            section h2 {
+                font-size: 1.4rem;
+            }
+
+            .speed-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#speed">Speed</a></li>
+            <li><a href="#spots">Spots</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#help">Help Them</a></li>
+            <li><a href="#compare">Big Cats</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Amazing Cheetahs!</h1>
+        <p class="subtitle">The fastest animals on land!</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Cheetah_Kruger.jpg/640px-Cheetah_Kruger.jpg" alt="Beautiful cheetah" class="hero-photo">
+    </section>
+
+    <section id="speed">
+        <h2><span class="emoji">💨</span> Super Speed! <span class="emoji">💨</span></h2>
+        <p>Cheetahs are the <strong>fastest land animals in the whole world!</strong></p>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Cheetah4.jpg/640px-Cheetah4.jpg" alt="Cheetah running fast" class="inline-photo">
+
+        <div style="text-align: center;">
+            <span class="speed-number">70</span>
+            <span class="speed-unit">miles per hour!</span>
+        </div>
+
+        <div class="did-you-know">
+            <h3>🤯 Did You Know?</h3>
+            <p>A cheetah can go from standing still to running 60 miles per hour in just <strong>3 seconds</strong>! That's faster than most race cars can speed up!</p>
+        </div>
+
+        <div class="fact-grid">
+            <div class="fact-card">
+                <div class="big-emoji">🏃</div>
+                <h3>Long Legs</h3>
+                <p>Their long legs help them take giant steps when they run!</p>
+            </div>
+            <div class="fact-card">
+                <div class="big-emoji">🦶</div>
+                <h3>Special Feet</h3>
+                <p>They have claws that grip the ground like soccer cleats!</p>
+            </div>
+            <div class="fact-card">
+                <div class="big-emoji">🎯</div>
+                <h3>Long Tail</h3>
+                <p>Their tail helps them balance and turn super fast!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="spots">
+        <h2><span class="emoji">⚫</span> Spots & Stripes <span class="emoji">⚫</span></h2>
+        <p>Every cheetah has their own special pattern of spots - just like your fingerprints!</p>
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Cheetah_head_shot%2C_bw.jpg/640px-Cheetah_head_shot%2C_bw.jpg" alt="Cheetah face showing tear marks" class="inline-photo">
+
+        <div class="did-you-know">
+            <h3>👀 Did You Know?</h3>
+            <p>Cheetahs have black "tear marks" that run from their eyes down to their mouth. These marks help keep the bright sun out of their eyes - like natural sunglasses!</p>
+        </div>
+
+        <div class="fact-grid">
+            <div class="fact-card">
+                <div class="big-emoji">🔵</div>
+                <h3>Round Spots</h3>
+                <p>Cheetahs have solid round spots. Leopards have spots that look like roses!</p>
+            </div>
+            <div class="fact-card">
+                <div class="big-emoji">🥷</div>
+                <h3>Sneaky Spots</h3>
+                <p>Their spots help them hide in tall grass so they can sneak up on food!</p>
+            </div>
+            <div class="fact-card">
+                <div class="big-emoji">📏</div>
+                <h3>Skinny Body</h3>
+                <p>Cheetahs are thin and lightweight - perfect for running fast!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="home">
+        <h2><span class="emoji">🌍</span> Where Cheetahs Live <span class="emoji">🌍</span></h2>
+        <p>Cheetahs live in <strong>Africa</strong> in places called <strong>savannas</strong> - big open grasslands with lots of space to run!</p>
+
+        <div class="habitat-visual">
+            <span class="sun">☀️</span>
+            <span class="tree">🌳</span>
+            <span class="tree">🌴</span>
+            <span class="cheetah-scene">🐆</span>
+            <span class="tree">🌳</span>
+            <span class="tree">🌴</span>
+        </div>
+
+        <div class="did-you-know">
+            <h3>🗺️ Did You Know?</h3>
+            <p>A long time ago, cheetahs lived in lots of places including Asia! Now most cheetahs live in Africa, but a few special ones still live in Iran.</p>
+        </div>
+
+        <div class="fact-grid">
+            <div class="fact-card">
+                <div class="big-emoji">🌾</div>
+                <h3>Tall Grass</h3>
+                <p>They hide in tall grass to sneak up on animals they want to catch!</p>
+            </div>
+            <div class="fact-card">
+                <div class="big-emoji">🦌</div>
+                <h3>Yummy Food</h3>
+                <p>They hunt animals like gazelles, impalas, and rabbits!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="help">
+        <div class="conservation">
+            <h2><span class="emoji">💚</span> Help the Cheetahs! <span class="emoji">💚</span></h2>
+            <p>Cheetahs need our help! There are only about <strong>7,000 cheetahs</strong> left in the wild. That's not very many!</p>
+
+            <div class="did-you-know" style="background: white;">
+                <h3>😢 Why Do They Need Help?</h3>
+                <p>Cheetahs are losing their homes because people are building on the land where they live. Also, some people hunt them, which is very sad and wrong.</p>
+            </div>
+
+            <h3 style="text-align: center; color: #228b22; margin: 30px 0 20px;">Ways YOU Can Help!</h3>
+            <ul class="help-list">
+                <li><span class="check">📚</span> Learn about cheetahs and tell your friends!</li>
+                <li><span class="check">🎨</span> Draw pictures of cheetahs to show how cool they are!</li>
+                <li><span class="check">💝</span> Ask your family to donate to groups that protect cheetahs!</li>
+                <li><span class="check">🌍</span> Take care of the Earth - recycle and don't litter!</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="compare">
+        <h2><span class="emoji">🦁</span> Cheetahs vs Other Big Cats <span class="emoji">🐯</span></h2>
+        <p>Cheetahs are part of the big cat family, but they're very different from their cousins!</p>
+
+        <div class="comparison-grid">
+            <div class="animal-card">
+                <div class="animal-emoji">🐆</div>
+                <h3>Cheetah</h3>
+                <ul>
+                    <li>⚡ Fastest runner</li>
+                    <li>🔵 Solid round spots</li>
+                    <li>😿 Can't roar (they chirp!)</li>
+                    <li>☀️ Hunts in daytime</li>
+                    <li>🏃 Chases prey</li>
+                </ul>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🦁</div>
+                <h3>Lion</h3>
+                <ul>
+                    <li>👑 Called "King of the Jungle"</li>
+                    <li>🦱 Males have fluffy manes</li>
+                    <li>📢 Roars very loud</li>
+                    <li>👨‍👩‍👧‍👦 Lives in groups (prides)</li>
+                    <li>😴 Sleeps a lot!</li>
+                </ul>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐆</div>
+                <h3>Leopard</h3>
+                <ul>
+                    <li>🌹 Spots look like roses</li>
+                    <li>🌳 Climbs trees really well</li>
+                    <li>💪 Very strong</li>
+                    <li>🌙 Hunts at night</li>
+                    <li>🥷 Super sneaky</li>
+                </ul>
+            </div>
+            <div class="animal-card">
+                <div class="animal-emoji">🐯</div>
+                <h3>Tiger</h3>
+                <ul>
+                    <li>🧡 Orange with black stripes</li>
+                    <li>🏊 Loves to swim!</li>
+                    <li>📏 Biggest wild cat</li>
+                    <li>🌲 Lives in forests</li>
+                    <li>🔇 Hunts alone</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="did-you-know">
+            <h3>🐦 Did You Know?</h3>
+            <p>Cheetahs can't roar like lions and tigers! Instead, they make sounds like chirps, purrs, and even barks. Baby cheetahs chirp to call their mom!</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Made with love for a very special cheetah fan! 🐆</p>
+        <div class="hearts">💛🧡💛🧡💛</div>
+    </footer>
+</body>
+</html>
